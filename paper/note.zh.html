@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8"><style>
+@page{size:A4;margin:18mm 20mm} *{box-sizing:border-box}body{margin:0;font:11pt/1.65 'Noto Sans CJK SC',sans-serif;color:#192b38}
+section{break-after:page}section:last-of-type{break-after:auto}h1{font:700 23pt/1.35 'Noto Serif CJK SC';margin:6pt 0 10pt}h2{font-size:14pt;margin:14pt 0 4pt;color:#185e63}
+p{margin:5pt 0}.eq{text-align:center;font:italic 12.5pt/1.6 'DejaVu Serif';margin:8pt 0}
+.tag{color:#387171;font-size:9pt;letter-spacing:.5pt;border-bottom:1px solid #9bbaba;padding-bottom:5pt}
+.box{background:#edf5f4;padding:9pt 12pt;margin:9pt 0}table{width:100%;border-collapse:collapse;font:10pt/1.45 'DejaVu Sans Mono';text-align:center}
+td,th{padding:2pt;border-bottom:1px solid #d9e3e3}th{font-family:'Noto Sans CJK SC';background:#edf5f4}
+a{color:#155961}.small{font-size:9.5pt}code{font-family:'DejaVu Sans Mono';font-size:10pt}</style>
+<section><div class="tag">量子输运研究札记　·　2026 年 11 月 27 日　·　1 / 3</div>
+<h1>八格点开链均匀混合的显式读出协议</h1>
+<div class="box"><strong>定理</strong>　取八个格点的一维开链，相邻跃迁矩阵元为 1，对角元为 0，令 ℏ=1。存在一个仅取 17 个正半整数或整数的随机时刻 T，使任意初始格点 i 到任意末格点 j 的平均测量概率恰为 1/8。</div>
+<h2>这道问题从哪里来</h2>
+<p>Baptista、Coutinho 和 Marques 在论文第 4.3 节末及结论中问，是否每条路径都能通过选择时间分布实现均匀混合 [1]。实验设想很简单。每轮把一个激发放在指定格点，系统自由演化，按同一时间分布随机抽取一个时刻，做一次位置测量。概率的平均发生在重复实验之间。</p>
+<p>Kang 在 2026 年证明了十一格点的否定结果，后来给出三类肯定情形，即链长加一为素数、两倍素数或二的幂，同时给出若干否定族 [2, 3]。八格点对应 9，落在这些类别之外。SCOPE-Science 在 10 月 4 日已公开证明八格点可行且至多需要 17 个时刻 [5]。原文未列具体时刻。本札记给出半整数网格上的实际读出时刻与精确权重证书。</p>
+<h2>模型与谱</h2>
+<p>令 A 为八阶矩阵，其第一条上、下副对角线元素均为 1，其余为 0。演化算符 U(t)=exp(−itA)。以 Eᵣ 表示第 r 个归一化本征矢的正交投影，r 从 1 到 8。本征值与本征矢的第 j 个分量分别为</p>
+<div class="eq">λᵣ = 2 cos(rπ/9),　　 vᵣ(j) = √(2/9) sin(jrπ/9).</div>
+<p>两种模态之间的干涉项只依赖时间分布在能级差处的余弦矩。记号 X ∘ Y 表示矩阵逐元素相乘。由谱分解可得平均概率矩阵</p>
+<div class="eq">M = Σᵣ Eᵣ ∘ Eᵣ + 2 Σᵣ&lt;ₛ cᵣₛ Eᵣ ∘ Eₛ,</div>
+<div class="eq">cᵣₛ = 𝔼[cos((λᵣ − λₛ)T)].</div>
+<p>接下来只需两步。先给出一组保证均匀混合的余弦矩，再证明它们来自一个各权重均为正的时间分布。</p></section>
+<section><div class="tag">八格点开链　·　解析推导　·　2 / 3</div>
+<h2>一组足够的余弦矩</h2>
+<p>令 C 的对角元为 1。对 r ≠ s，规定 r、s 同奇偶时 Cᵣₛ=−1/8，异奇偶时 Cᵣₛ=0。这与 Kang 的模态奇偶条件一致。以下直接验证其充分性。设 F 为格点反射矩阵，J 为全 1 矩阵，σᵣ=(−1)ʳ⁺¹。由正弦函数在反射下的对称性，Σ Eᵣ=I，Σ σᵣEᵣ=F。在模态指标上有</p>
+<div class="eq">C = (9/8)I − (J + σσᵀ)/16.</div>
+<p>将其代入 M = Σᵣ,ₛ Cᵣₛ Eᵣ ∘ Eₛ，并用 I ∘ I=I，F ∘ F=F，得到</p>
+<div class="eq">M = (9/8)D − (I+F)/16,　　 D = Σᵣ Eᵣ ∘ Eᵣ.</div>
+<p>路径图的谱恒等式 [4] 给出 D=(2J+I+F)/18。也可直接将正弦本征矢代入。将 sin²α sin²β 展开，使用 Σᵣ₌₁⁸ cos(2πkr/9) 在 9 整除 k 时为 8，在其余整数 k 时为 −1，便得到同一公式。于是 M=J/8。</p>
+<h2>17 个真实时刻如何给出严格的等号</h2>
+<p>时间为下一页表中第一、第三列的精确有理数。第一条线性方程是权重和为 1。其余各行以 1 ≤ r &lt; s ≤ 8 且 r+s ≤ 9 的模态对为指标，一共 16 行。在时刻 t 的列填入 cos((λᵣ−λₛ)t)，右端填入 Cᵣₛ。记此 17 阶方阵为 B，右端列为 d。被省略的模态对可由 (r,s) ↦ (9−s,9−r) 得到，能级差与同异奇偶均保持。</p>
+<p>把精确权重定义为 w=B⁻¹d。随附脚本用有理区间运算证明消元的每个主元均避开零，因此 B 可逆。每个权重的区间下端都大于 27/1000。第一行给出归一化，其余各行给出精确余弦矩。定理得证。</p>
+<h2>连续时间分布也存在</h2>
+<p>还可把每个时刻 t 替换为 [t−ε,t+ε] 上的均匀分布。新矩阵 B(ε) 的元素连续趋于 B。可逆性和有限个解分量严格为正，因而对充分小的 ε&gt;0 仍成立。用 B(ε)⁻¹d 重新确定权重，即得到有界、紧支撑的读出时间密度。这里没有估计 ε 的最大值。</p></section>
+<section><div class="tag">八格点开链　·　复核数据　·　3 / 3</div>
+<h2>读出时刻与对应概率</h2><p class="small">时间单位为 ℏ 除以跃迁矩阵元的大小。概率以十二位小数展示，精确权重由上一页的线性方程定义。</p>
+<table><tr><th>时刻</th><th>概率</th><th>时刻</th><th>概率</th></tr><tr><td>1</td><td>0.052695805871</td><td>11</td><td>0.078214702118</td></tr><tr><td>2</td><td>0.070320806509</td><td>12</td><td>0.063517077709</td></tr><tr><td>5/2</td><td>0.027679334306</td><td>13</td><td>0.032230201227</td></tr><tr><td>7/2</td><td>0.129281074822</td><td>14</td><td>0.057086223898</td></tr><tr><td>9/2</td><td>0.047156324020</td><td>31/2</td><td>0.062883670435</td></tr><tr><td>13/2</td><td>0.056935755546</td><td>16</td><td>0.035343812916</td></tr><tr><td>15/2</td><td>0.077010822675</td><td>18</td><td>0.054732496010</td></tr><tr><td>17/2</td><td>0.060259733969</td><td>39/2</td><td>0.030380093711</td></tr><tr><td>10</td><td>0.064272064255</td><td></td><td></td></tr></table>
+<h2>复核方法</h2>
+<p>运行 <code>python verification/verify_spectrum.py</code>。程序只需 Python 标准库。设 a、b 分别是 x³−3x+1 在 (1,2)、(0,1) 内的根，按能量降序排列为 (a+b,a,1,b,−b,−1,−a,−a−b)。三倍角公式给出 a=2cos(2π/9)、b=2cos(4π/9)，和角公式给出 a+b=2cos(π/9)。</p>
+<p>程序二分隔离两根，把余弦自变量除以 128，在绝对值至多 1 的区间使用 41 阶泰勒多项式（奇次系数为零），余项绝对值至多 1/42!。七次倍角恢复原余弦。全部区间端点向外取整到 2⁻¹⁹² 网格。区间消元后逐个验证权重下界及区间宽度。仅显示小数时使用浮点数。另以矩阵指数和表内十二位权重交叉检验，64 个概率距 1/8 的最大绝对误差为 6.31×10⁻¹³ 以内。仓库另附独立格点证明及验证器 verification/verify_sites.py，直接从生成矩阵核对全部 64 项。</p>
+<h2>参考文献</h2><div class="small">
+[1] P. Baptista, G. Coutinho, V. Marques. Unexpected Averages of Mixing Matrices. <a href="https://arxiv.org/abs/2308.16378">arXiv:2308.16378</a>.<br>
+[2] M. Kang. An Exact Obstruction to Uniform Average Mixing on P₁₁. <a href="https://arxiv.org/abs/2607.25490">arXiv:2607.25490</a>.<br>
+[3] M. Kang. Arithmetic of Bohr Frequencies Governs Uniform Mixing in Randomly Timed Quantum Spin Chains. <a href="https://arxiv.org/abs/2609.14463">arXiv:2609.14463</a>.<br>
+[4] C. Godsil. Average Mixing of Continuous Quantum Walks. <a href="https://arxiv.org/abs/1103.2578">arXiv:1103.2578</a>.<br>[5] SCOPE-Science. Uniform average mixing on the eight-vertex path. <a href="https://github.com/SCOPE-Science/SCOPE2026/blob/main/2026/10/04/uniform-average-mixing-on-the-eight-vertex-path-p-8--606431707242/RESULT.md">2026-10-04 公开证明</a>。</div></section>

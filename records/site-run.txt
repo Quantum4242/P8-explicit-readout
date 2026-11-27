@@ -1,0 +1,23 @@
+PASS: invariant-space dimension = 17; uniform 64-vector is in its image.
+Selected site rows (flattened, zero based): (0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 18, 19, 20, 27)
+PASS: inverse perturbation norm < 1; every exact weight > 27/1000.
+PASS: individual errors in the rational approximate solve < 1e-24.
+All 64 exact constraints follow. Normalization follows from column sums.
+Time and midpoint display (rounded):
+ 1.0  0.052695805871
+ 2.0  0.070320806509
+ 2.5  0.027679334306
+ 3.5  0.129281074822
+ 4.5  0.047156324020
+ 6.5  0.056935755546
+ 7.5  0.077010822675
+ 8.5  0.060259733969
+10.0  0.064272064255
+11.0  0.078214702118
+12.0  0.063517077709
+13.0  0.032230201227
+14.0  0.057086223898
+15.5  0.062883670435
+16.0  0.035343812916
+18.0  0.054732496010
+19.5  0.030380093711
